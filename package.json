@@ -18,9 +18,9 @@
     "@electron/packager": "^20.3.0",
     "concurrently": "^10.0.5",
     "cross-env": "^10.1.0",
-    "electron": "^45.6.0",
+    "electron": "^44.5.1",
     "http-server": "^14.1.1",
-    "typescript": "^7.0.2",
-    "undici-types": "^8.14.0"
+    "typescript": "^6.0.3",
+    "undici-types": "^7.22.0"
   }
 }
