@@ -65,7 +65,7 @@ declare class PolyModLoaderImpl implements PolyModLoader {
         base: string;
         version: string;
         loaded: boolean;
-    }, autoUpdate: boolean): Promise<PolyMod>;
+    }, autoUpdate: boolean): Promise<PolyMod | undefined>;
     addCustomClickableButtons(settingText: string, buttons: {
         text: string;
         callback: Function;
@@ -106,7 +106,7 @@ declare class PolyModLoaderImpl implements PolyModLoader {
      * @param   {string} id - The ID of the mod to get
      * @returns {PolyMod}   - The requested mod's object.
      */
-    getMod(id: string): PolyMod;
+    getMod(id: string): PolyMod | undefined;
     /**
      * Get the list of all mods.
      *
