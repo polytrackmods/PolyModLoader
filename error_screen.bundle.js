@@ -1,7 +1,5 @@
 import { ActivePolyModLoader } from "./PolyModLoader.js";
 
-for (let polyMod of ActivePolyModLoader.getAllMods()) polyMod.errorInit();
-
 let errorGlobal = (() => {
   "use strict";
   var e = {
@@ -383,10 +381,15 @@ let errorGlobal = (() => {
     }));
 });
 
-for (let mixin of ActivePolyModLoader.errorMixins) {
-  errorGlobal = eval(
-    `(${ActivePolyModLoader._processMixin(errorGlobal.toString(), mixin)})`,
-  );
-}
+let listener = () => {
+  window.removeEventListener('pml:mods_imported', listener);
+  for (let polyMod of ActivePolyModLoader.getAllMods()) polyMod.errorInit();
+  for (let mixin of ActivePolyModLoader.errorMixins) {
+    errorGlobal = eval(
+      `(${ActivePolyModLoader._processMixin(errorGlobal.toString(), mixin)})`,
+    );
+  }
+  errorGlobal()
+};
 
-errorGlobal()
+window.addEventListener('pml:mods_imported', listener);

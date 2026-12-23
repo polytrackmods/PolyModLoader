@@ -760,6 +760,7 @@ class PolyModLoaderImpl implements PolyModLoader {
     }
 
     loadingDiv.remove();
+    window.dispatchEvent(new CustomEvent('pml:mods_imported'));
     this.saveModsToLocalStorage(); // Really just to initiate DB sync
   }
 
