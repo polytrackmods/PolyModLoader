@@ -383,7 +383,7 @@ let errorGlobal = (() => {
 
 let listener = () => {
   window.removeEventListener('pml:mods_imported', listener);
-  for (let polyMod of ActivePolyModLoader.getAllMods()) polyMod.errorInit();
+  for (let polyMod of ActivePolyModLoader.getAllMods()) polyMod.errorInit(ActivePolyModLoader);
   for (let mixin of ActivePolyModLoader.errorMixins) {
     errorGlobal = eval(
       `(${ActivePolyModLoader._processMixin(errorGlobal.toString(), mixin)})`,
